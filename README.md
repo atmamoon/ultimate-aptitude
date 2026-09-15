@@ -31,6 +31,7 @@ Everything runs in your browser: no accounts, no signup, no interruptions. Your 
 - **Per-question timing & pacing analysis** — every question's time is recorded; results include a *Pacing by topic* table with verdicts (⛔ time sink, 🐢 accurate but slow, ⚠️ fast but wrong), so you know what to skip on test day and what to drill between sessions.
 - **Real exam mechanics** — countdown timer with auto-submit, forward-only navigation (answers lock when you advance), 5-option single-answer format, no-blank coaching before submit.
 - **Persistent practice log** — every finished session is saved locally with score, pace and slowest topics; export as Markdown anytime.
+- **Progress dashboard**: a Dashboard tab charts your history per test type (accuracy, time per question, total time and abandoned sessions, each with a fitted trendline), plus accuracy, pace and blank rate per question type. Every metric is defined in [`DASHBOARD-METRICS.md`](DASHBOARD-METRICS.md) and computed from the same local log, so nothing leaves your browser.
 - **Zero dependencies** — pure HTML/CSS/JS. No build step, no framework, no npm install.
 
 ## 🔒 Privacy & analytics
@@ -79,6 +80,8 @@ ultimate-aptitude/
     ├── banks.js       # bank loader + no-repeat sampler (localStorage-tracked)
     ├── testTypes.js   # test definitions: timing + composition of gen/bank blocks
     ├── analytics.js   # anonymous usage analytics (see Privacy above)
+    ├── metrics.js     # every dashboard number, as pure functions (tests: tools/test-dashboard.mjs)
+    ├── dashboard.js   # progress dashboard: stat tiles, SVG trend charts, tables
     └── app.js         # state, timer, navigation, results, practice log
 ```
 
